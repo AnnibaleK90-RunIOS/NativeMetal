@@ -16,5 +16,5 @@
 
 ## 未完成 / 下一步
 
-- M4：A830 chip id/schema 门控、air-to-nir Gen8、pm4-a740 A8XX、backend-xnu-adreno A830；需先拉 Mesa pin 源（`manifests/mesa_pin.json`）并确认 K90 chip id。
+- M4：schema/chip 层已完成（提交 e5417fd：A830 chip id `0x44050001`、gen 判定、GMEM 12 MiB/usable 0x9CC000、UBWC 5、tile 192×32；`is_supported_adreno_chip` 仍只放行 740/750）。下一步：air-to-nir Gen8、pm4-a740 A8XX、backend-xnu-adreno A830；需先拉 Mesa pin 源（`manifests/mesa_pin.json`）。
 - M5：真机阶梯依赖设备线让出 GPU 槽位；设备线当前停在 SpringBoard 0x54 崩溃（`docs/2026-12-30-springboard-handoff.md`）。
