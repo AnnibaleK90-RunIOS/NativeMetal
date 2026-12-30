@@ -1,0 +1,80 @@
+# K90 (annibale, SM8750, Adreno 830) GPU work — locked source matrix.
+# Locked 2026-12-30. Update only at milestone boundaries with a sync note.
+
+[lock]
+date = "2026-12-30"
+author = "AnnibaleK90-RunIOS GPU line"
+
+# Upstream UniXNU graphics repositories, forked into AnnibaleK90-RunIOS.
+# main = fast-forward of upstream/main; work lives on k90/*.
+[[upstream]]
+repo = "NativeMetal"
+fork = "https://github.com/AnnibaleK90-RunIOS/NativeMetal.git"
+upstream = "https://github.com/UniXNU/NativeMetal.git"
+commit = "2ff51c48d99817a3ae586108388e8a3af4cd219b"
+license = "BSD-2-Clause-Patent"
+
+[[upstream]]
+repo = "Adreno740"
+fork = "https://github.com/AnnibaleK90-RunIOS/Adreno740.git"
+upstream = "https://github.com/UniXNU/Adreno740.git"
+commit = "9bf9160945029173f2c64a688f8caed8d74927c5"
+license = "MIT"
+
+[[upstream]]
+repo = "AdrenoPM4"
+fork = "https://github.com/AnnibaleK90-RunIOS/AdrenoPM4.git"
+upstream = "https://github.com/UniXNU/AdrenoPM4.git"
+commit = "282606b528b2595bc4274ea7490b62b323f35a5f"
+license = "MIT"
+
+[[upstream]]
+repo = "AirNir"
+fork = "https://github.com/AnnibaleK90-RunIOS/AirNir.git"
+upstream = "https://github.com/UniXNU/AirNir.git"
+commit = "69ae6f36124e8fa941351dfc6667f7293d95d797"
+license = "MIT"
+
+[[upstream]]
+repo = "AdrenoFirmware"
+fork = "https://github.com/AnnibaleK90-RunIOS/AdrenoFirmware.git"
+upstream = "https://github.com/UniXNU/AdrenoFirmware.git"
+commit = "20ad3d7aca14bd46aecab6335c780f5413fa054b"
+license = "MIT"
+
+# K90 HackiOS GPU support and verified fixes (hardware facts + defect fixes source).
+[[k90_source]]
+name = "k90-top"
+repo = "https://github.com/iola1999/hackios-redmi-k90-annibale.git"
+branch = "main"
+commit = "ef2410715ae26422d2bf5ad0b66c0b5f44ddb4c2"
+
+[[k90_source]]
+name = "k90-kernel"
+repo = "https://github.com/iola1999/hackios-xnu-kernel-redmi-k90-annibale.git"
+branch = "k90-port"
+commit = "e46ed47ca14ecfdb181f07b8baa32672d383dd75"
+
+[[k90_source]]
+name = "k90-userland"
+repo = "https://github.com/iola1999/hackios-xnu-userland-redmi-k90-annibale.git"
+branch = "k90-port"
+commit = "25b6d6f00de51ced56d03a30e6885728d53fde87"
+
+# Reference only (not forked): SM8750 UniXNU native kernel GPU driver.
+[[reference]]
+name = "pagani"
+repo = "https://github.com/IssacL04/UniXNU-Pagani-Drivers.git"
+commit = "c888efd3ce1b817d13f28783a77cf689cb2255c9"
+subpath = "drivers/Adreno830"
+license = "MIT"
+
+# Device line (owned by the other session; read-only for the GPU line).
+[[device]]
+name = "unixnu-annibale"
+repo = "https://github.com/AnnibaleK90-RunIOS/UniXNU-annibale.git"
+branch = "main"
+commit = "425c68930035a45b4ee455e0911afb224fc49115"
+handoff_doc = "docs/2026-12-30-springboard-handoff.md"
+handoff_sha256 = "98ab66d2d7df84ef6172151ee40e7dbd0af9ed882d5eccf18f9d538937b7c356"
+target_os = "ios-27.2.1-24B156"
