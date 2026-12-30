@@ -5,7 +5,8 @@
 use native_metal_schema::{
     is_supported_adreno_chip, visibility_flags, ImageLayout, NmResourceDescriptor, PixelFormat,
     ADRENO740_CHIP_ID, ADRENO740_LINEAR_ALIGN_BGRA8, ADRENO740_LINEAR_ALIGN_RGBA16F,
-    ADRENO750_CHIP_ID, GOP_SCANOUT_HEIGHT, GOP_SCANOUT_STRIDE_BYTES, GOP_SCANOUT_WIDTH,
+    ADRENO750_CHIP_ID, ADRENO830_CHIP_ID, ADRENO830_GMEM_USABLE_BYTES, ADRENO830_TILE_ALIGN_H,
+    ADRENO830_TILE_ALIGN_W, GOP_SCANOUT_HEIGHT, GOP_SCANOUT_STRIDE_BYTES, GOP_SCANOUT_WIDTH,
 };
 
 /// Adreno 740 (`0x43050a01`, FD740) / Adreno 750 (`0x43051401`, FD750) GMEM hardware constants
@@ -17,8 +18,20 @@ pub const ADRENO750_GMEM_USABLE_BYTES: u32 = 0x002A_C000; // 3 MiB - 6*48 KiB VP
 pub const fn gmem_usable_bytes_for_chip(chip_id: u32) -> u32 {
     if chip_id == ADRENO750_CHIP_ID {
         ADRENO750_GMEM_USABLE_BYTES
+    } else if chip_id == ADRENO830_CHIP_ID {
+        ADRENO830_GMEM_USABLE_BYTES
     } else {
         ADRENO740_GMEM_USABLE_BYTES
+    }
+}
+
+/// A830 binning tile is 192x32 (K90 wave5 air_render_area.h alignment); A7xx is 96x32.
+#[inline]
+pub const fn tile_align_for_chip(chip_id: u32) -> (u32, u32) {
+    if chip_id == ADRENO830_CHIP_ID {
+        (ADRENO830_TILE_ALIGN_W, ADRENO830_TILE_ALIGN_H)
+    } else {
+        (ADRENO740_TILE_ALIGN_W, ADRENO740_TILE_ALIGN_H)
     }
 }
 pub const ADRENO740_TILE_ALIGN_W: u32 = 96;
