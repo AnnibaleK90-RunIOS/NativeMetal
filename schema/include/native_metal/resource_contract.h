@@ -10,17 +10,23 @@
 extern "C" {
 #endif
 
-/* Locked Adreno 740 / 750 hardware constants */
+/* Locked Adreno 740 / 750 / 830 hardware constants */
 #define NM_ADRENO740_CHIP_ID              UINT32_C(0x43050a01)
 #define NM_ADRENO750_CHIP_ID              UINT32_C(0x43051401)
+/* A830 (gen8-0-1): annibale live DT chip id, k90-kernel adreno8_gmu.c:628. */
+#define NM_ADRENO830_CHIP_ID              UINT32_C(0x44050001)
 #define NM_ADRENO740_GMEM_BASE            UINT64_C(0x0000000001000000)
 #define NM_ADRENO740_GMEM_BYTES           UINT32_C(3145728)
+#define NM_ADRENO830_GMEM_BASE            UINT64_C(0x0000000004000000)
+#define NM_ADRENO830_GMEM_BYTES           UINT32_C(12582912)
+#define NM_ADRENO830_GMEM_USABLE_BYTES    UINT32_C(0x009cc000)
 #define NM_ADRENO740_VA_START             UINT64_C(0x0000000100000000)
 #define NM_ADRENO740_VA_SIZE              UINT64_C(0x0000ffff00000000)
 #define NM_ADRENO740_VA_INPUT_BITS        UINT32_C(48)
 #define NM_ADRENO740_PA_OUTPUT_BITS       UINT32_C(40)
 #define NM_ADRENO740_UCHE_TRAP_BASE       UINT64_C(0x0001fffffffff000)
 #define NM_ADRENO740_UBWC_VERSION         UINT32_C(4)
+#define NM_ADRENO830_UBWC_VERSION         UINT32_C(5)
 #define NM_ADRENO740_HIGHEST_BANK_BIT     UINT32_C(16)
 #define NM_ADRENO740_UBWC_SWIZZLE         UINT32_C(6)
 #define NM_ADRENO740_MACROTILE_MODE       UINT32_C(1)

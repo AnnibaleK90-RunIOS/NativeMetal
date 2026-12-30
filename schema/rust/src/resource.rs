@@ -3,11 +3,36 @@ use core::mem::{align_of, offset_of, size_of};
 
 pub const ADRENO740_CHIP_ID: u32 = 0x4305_0A01;
 pub const ADRENO750_CHIP_ID: u32 = 0x4305_1401;
+/// A830 (gen8-0-1), annibale live DT chip id (`k90-kernel@e46ed47:adreno8_gmu.c:628`).
+pub const ADRENO830_CHIP_ID: u32 = 0x4405_0001;
 
 #[inline]
 pub const fn is_supported_adreno_chip(chip_id: u32) -> bool {
     chip_id == ADRENO740_CHIP_ID || chip_id == ADRENO750_CHIP_ID
 }
+
+/// GPU generation: 7 for A7xx, 8 for A8xx (Gen8 / IR3 gen 8). Unknown chips return 0.
+#[inline]
+pub const fn adreno_chip_gen(chip_id: u32) -> u32 {
+    match chip_id {
+        ADRENO740_CHIP_ID | ADRENO750_CHIP_ID => 7,
+        ADRENO830_CHIP_ID => 8,
+        _ => 0,
+    }
+}
+
+/// A830 is a known chip but the A8XX PM4/AIR/backend subsystems are not ported yet;
+/// callers must keep using `is_supported_adreno_chip` until those land.
+#[inline]
+pub const fn is_adreno830_chip(chip_id: u32) -> bool {
+    chip_id == ADRENO830_CHIP_ID
+}
+pub const ADRENO830_GMEM_BASE: u64 = 0x0400_0000;
+pub const ADRENO830_GMEM_BYTES: u32 = 12_582_912;
+pub const ADRENO830_GMEM_USABLE_BYTES: u32 = 0x009C_C000;
+pub const ADRENO830_UBWC_VERSION: u32 = 5;
+pub const ADRENO830_TILE_ALIGN_W: u32 = 192;
+pub const ADRENO830_TILE_ALIGN_H: u32 = 32;
 pub const ADRENO740_GMEM_BASE: u64 = 0x0000_0000_0100_0000;
 pub const ADRENO740_GMEM_BYTES: u32 = 3_145_728;
 pub const ADRENO740_VA_START: u64 = 0x0000_0001_0000_0000;
@@ -299,3 +324,25 @@ const _: () = {
     assert!(offset_of!(NmResourceDescriptor, height) == 72);
     assert!(offset_of!(NmResourceDescriptor, stride_bytes) == 76);
 };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a830_profile_constants_locked() {
+        assert_eq!(adreno_chip_gen(ADRENO740_CHIP_ID), 7);
+        assert_eq!(adreno_chip_gen(ADRENO750_CHIP_ID), 7);
+        assert_eq!(adreno_chip_gen(ADRENO830_CHIP_ID), 8);
+        assert_eq!(adreno_chip_gen(0xDEAD_BEEF), 0);
+        assert!(is_adreno830_chip(ADRENO830_CHIP_ID));
+        // 830 stays outside is_supported_adreno_chip until A8XX PM4/AIR/backend land.
+        assert!(!is_supported_adreno_chip(ADRENO830_CHIP_ID));
+        assert!(is_supported_adreno_chip(ADRENO740_CHIP_ID));
+        assert!(is_supported_adreno_chip(ADRENO750_CHIP_ID));
+        assert_eq!(ADRENO830_GMEM_BASE, 0x0400_0000);
+        assert_eq!(ADRENO830_GMEM_BYTES, 12 * 1024 * 1024);
+        assert_eq!(ADRENO830_UBWC_VERSION, 5);
+        assert_eq!((ADRENO830_TILE_ALIGN_W, ADRENO830_TILE_ALIGN_H), (192, 32));
+    }
+}
