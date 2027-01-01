@@ -10,9 +10,19 @@
 extern "C" {
 #endif
 
-/* Locked Adreno 740 / 750 hardware constants */
+/* Locked Adreno 740 / 750 / 830 hardware constants */
 #define NM_ADRENO740_CHIP_ID              UINT32_C(0x43050a01)
 #define NM_ADRENO750_CHIP_ID              UINT32_C(0x43051401)
+#define NM_ADRENO830_CHIP_ID              UINT32_C(0x44050001) /* Gen8 A830; wiring is still in progress */
+#define NM_ADRENO830_GMEM_BASE            UINT64_C(0x0000000004000000)
+#define NM_ADRENO830_GMEM_BYTES           UINT32_C(12582912)
+#define NM_ADRENO830_VA_START             UINT64_C(0x0000000020000000)
+#define NM_ADRENO830_VA_SIZE              UINT64_C(0x00000003e0000000)
+#define NM_ADRENO830_UCHE_TRAP_BASE       UINT64_C(0x0001fffffffff000)
+#define NM_ADRENO830_UBWC_VERSION         UINT32_C(5)
+#define NM_ADRENO830_HIGHEST_BANK_BIT     UINT32_C(16)
+#define NM_ADRENO830_UBWC_SWIZZLE         UINT32_C(6)
+#define NM_ADRENO830_MACROTILE_MODE       UINT32_C(1)
 #define NM_ADRENO740_GMEM_BASE            UINT64_C(0x0000000001000000)
 #define NM_ADRENO740_GMEM_BYTES           UINT32_C(3145728)
 #define NM_ADRENO740_VA_START             UINT64_C(0x0000000100000000)

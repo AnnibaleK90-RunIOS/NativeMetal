@@ -3,10 +3,27 @@ use core::mem::{align_of, offset_of, size_of};
 
 pub const ADRENO740_CHIP_ID: u32 = 0x4305_0A01;
 pub const ADRENO750_CHIP_ID: u32 = 0x4305_1401;
+pub const ADRENO830_CHIP_ID: u32 = 0x4405_0001;
+pub const ADRENO830_GMEM_BASE: u64 = 0x0000_0000_0400_0000;
+pub const ADRENO830_GMEM_BYTES: u32 = 12_582_912;
+pub const ADRENO830_VA_START: u64 = 0x0000_0000_2000_0000;
+pub const ADRENO830_VA_SIZE: u64 = 0x0000_0003_e000_0000;
+pub const ADRENO830_UCHE_TRAP_BASE: u64 = 0x0001_ffff_ffff_f000;
+pub const ADRENO830_UBWC_VERSION: u32 = 5;
+pub const ADRENO830_HIGHEST_BANK_BIT: u32 = 16;
+pub const ADRENO830_UBWC_SWIZZLE: u32 = 6;
+pub const ADRENO830_MACROTILE_MODE: u32 = 1;
 
 #[inline]
 pub const fn is_supported_adreno_chip(chip_id: u32) -> bool {
     chip_id == ADRENO740_CHIP_ID || chip_id == ADRENO750_CHIP_ID
+}
+
+/// Gen8 A830 is identified for bring-up, but its PM4/IR3 and GMEM/UBWC
+/// contract is not yet implemented; keep it out of the supported set.
+#[inline]
+pub const fn is_adreno830_chip(chip_id: u32) -> bool {
+    chip_id == ADRENO830_CHIP_ID
 }
 pub const ADRENO740_GMEM_BASE: u64 = 0x0000_0000_0100_0000;
 pub const ADRENO740_GMEM_BYTES: u32 = 3_145_728;
